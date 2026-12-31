@@ -1,0 +1,62 @@
+{
+  "brief": {
+    "brand": "Dawn Paper | ورق الفجر",
+    "product": "دفتر ورقي بغلاف أزرق، 80 صفحة مسطرة | Blue paper notebook, 80 lined pages",
+    "audience": "University students / طلاب الجامعة",
+    "objective": "Encourage students to ask about the notebook / الاستفسار عن الدفتر",
+    "tone": "Friendly, simple / بسيط وودود",
+    "language": "AR+EN",
+    "platform": "Instagram",
+    "constraints": "No prices, discounts or guarantees. No invented facts."
+  },
+  "asset": null,
+  "analysis": {
+    "facts": "Dawn Paper | ورق الفجر - Blue paper notebook, 80 lined pages",
+    "goal": "Encourage students to ask about the notebook",
+    "strategy": "Targeting university students on Instagram with a friendly and simple tone"
+  },
+  "copy": {
+    "ar": {
+      "caption": "دفتر ورقي بغلاف أزرق و80 صفحة مسطرة. راسلنا للاستفسار عن الدفتر. #ورق_الفجر #طلاب_الجامعة",
+      "description": "دفتر ورقي لطلاب الجامعة، بغلاف أزرق و80 صفحة مسطّرة.",
+      "headline1": "دفتر أزرق لملاحظات المحاضرات",
+      "headline2": "ماذا ستكتب في 80 صفحة؟",
+      "cta": "راسلنا للاستفسار عن الدفتر.",
+      "plan": {
+        "day1": "استطلاع في القصص عن أول ما يكتبه الطلاب في دفاترهم.",
+        "day2": "اعرض صورة مأذونًا بها للغلاف الأزرق.",
+        "day3": "اقترح تخصيص صفحة لفهرس المحاضرات.",
+        "day4": "اسأل الطلاب كيف يقسمون 80 صفحة بين المواد.",
+        "day5": "اعرض مثالًا لتدوين الملاحظات على سطور.",
+        "day6": "افتح صندوق أسئلة عن الدفتر.",
+        "day7": "لخّص مواصفات الدفتر وادعُ الطلاب لمرaslتنا."
+      }
+    },
+    "en": {
+      "caption": "What's on page one of your lecture notes? 📘 Dawn Paper’s blue notebook has 80 lined pages. Message us for details. #DawnPaper #CampusLife",
+      "description": "A paper notebook for university students with a blue cover and 80 lined pages.",
+      "headline1": "Blue notebook for lecture notes",
+      "headline2": "What would you write in 80 pages?",
+      "cta": "Message us about the notebook.",
+      "plan": {
+        "day1": "Run a Story poll about first-page habits.",
+        "day2": "Show an authorized photo of the blue cover.",
+        "day3": "Suggest setting aside a page for a lecture index.",
+        "day4": "Ask how students would divide 80 pages among subjects.",
+        "day5": "Show an example of taking notes on lined paper.",
+        "day6": "Open a question box about the notebook.",
+        "day7": "Recap the specifications and invite students to message us."
+      }
+    }
+  },
+  "review": {
+    "facts": "The copy contains no invented facts, as required.",
+    "tone": "The English tone is friendly and simple, but the Arabic text has inconsistent punctuation and formatting that may confuse readers. The tone in both languages aligns with the brief's goal of being approachable and encouraging.",
+    "format": "The format includes a mix of captions, descriptions, headlines, and call-to-action elements typical for Instagram posts. However, some sections are repeated between languages, which could cause confusion.",
+    "arabic": "The Arabic text has issues with punctuation (e.g., missing commas), inconsistent formatting, and potential readability problems due to the use of special characters and mixed script.",
+    "changes": "1. Correct punctuation in Arabic text to ensure clarity.\n2. Standardize formatting for consistency across languages.\n3. Remove redundant content between languages where it causes confusion.\n4. Ensure all captions and descriptions are aligned with the brand's voice and audience."
+  },
+  "note": "اختصر المنشور العربي إلى جملتين واضحتين، مع الحفاظ على الغلاف الأزرق و80 صفحة مسطرة ودعوة للمراسلة، دون إضافة أي حقائق.",
+  "version": 4,
+  "approved": true
+}

@@ -1,0 +1,62 @@
+{
+  "brief": {
+    "brand": "Satr Studio | استوديو سطر",
+    "product": "ورشة كتابة تقارير بالعربية عبر الإنترنت لمدة ساعتين | Two-hour online workshop on report writing in Arabic",
+    "audience": "Team leads / قادة الفرق",
+    "objective": "Invite requests for the agenda / طلب جدول الورشة",
+    "tone": "Professional and concise / مهني وموجز",
+    "language": "AR+EN",
+    "platform": "LinkedIn",
+    "constraints": "No certificates, dates, prices or promises of results."
+  },
+  "asset": null,
+  "analysis": {
+    "facts": "Satr Studio offers a two-hour online workshop on report writing in Arabic for team leads.",
+    "goal": "Invite requests for the workshop agenda",
+    "strategy": "Targeted to LinkedIn professionals, focusing on concise, professional communication."
+  },
+  "copy": {
+    "ar": {
+      "caption": "ما أول ما تبحث عنه في تقرير فريقك؟ في استوديو سطر، ندعو قادة الفرق إلى ورشة كتابة التقارير بالعربية. راسلنا لطلب جدول الورشة.",
+      "cta": "راسلنا لطلب جدول الورشة.",
+      "description": "ورشة عبر الإنترنت لقادة الفرق حول كتابة التقارير بالعربية، مدتها ساعتان.",
+      "headline1": "ساعتان مع كتابة التقارير بالعربية",
+      "headline2": "ورشة لقادة الفرق حول كتابة التقارير",
+      "plan": {
+        "day1": "اسأل قادة الفرق عن أصعب جزء في كتابة التقرير.",
+        "day2": "عرّف بورشة استوديو سطر وبجمهورها.",
+        "day3": "اطرح سؤالًا عن المعلومات التي يحتاجها قارئ التقرير.",
+        "day4": "انشر استطلاعًا عن طول تقارير الفرق.",
+        "day5": "اذكر أن الورشة تُعقد عبر الإنترنت لمدة ساعتين.",
+        "day6": "ادعُ المتابعين لمشاركة سؤال عن الكتابة بالعربية.",
+        "day7": "اختم الأسبوع بدعوة لطلب جدول الورشة."
+      }
+    },
+    "en": {
+      "caption": "What do you look for first in a team report? Satr Studio invites team leads to a workshop on writing reports in Arabic. Message us for the agenda.",
+      "cta": "Message us for the workshop agenda.",
+      "description": "A two-hour online workshop for team leads on writing reports in Arabic.",
+      "headline1": "Two hours on writing reports in Arabic",
+      "headline2": "A report writing workshop for team leads",
+      "plan": {
+        "day1": "Ask team leads which part of writing a report is hardest.",
+        "day2": "Introduce Satr Studio’s workshop and intended audience.",
+        "day3": "Ask what information report readers need.",
+        "day4": "Poll readers on the length of team reports.",
+        "day5": "Highlight the two-hour online format.",
+        "day6": "Invite questions about writing in Arabic.",
+        "day7": "Close the week with an invitation to request the agenda."
+      }
+    }
+  },
+  "review": {
+    "facts": "The brief specifies a two-hour online workshop for team leads on report writing in Arabic, without any guarantees or certificates. The copy includes detailed plans for seven days with specific activities.",
+    "tone": "The English tone is professional and concise, but the Arabic text contains awkward phrasing and lacks clarity. The platform (LinkedIn) suggests a more formal and structured tone.",
+    "format": "The format is inconsistent: some sections are labeled as 'plan' while others are part of the main content. The structure appears disorganized.",
+    "arabic": "The Arabic copy has several issues including awkward phrasing, unclear sentences, and lack of clarity in the headline and description. Some phrases are redundant or not directly related to the objective (inviting requests for the agenda).",
+    "changes": "1. Correct the Arabic text to ensure clarity and professionalism.\n2. Reorganize the content into a logical structure with clear headings and bullet points.\n3. Remove any unnecessary details or redundancies in the Arabic copy.\n4. Ensure the tone aligns with the platform (LinkedIn) by using more formal and structured language."
+  },
+  "note": "Manual edit",
+  "version": 2,
+  "approved": true
+}

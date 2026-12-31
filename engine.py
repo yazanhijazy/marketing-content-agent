@@ -66,10 +66,19 @@ def infer(cid,stage,instruction,data,shape=None,image=None):
     finally:
         with closing(connection()) as db, db:
             db.execute("INSERT INTO calls(campaign,stage,model,prompt,ms,input_tokens,output_tokens,status) VALUES(?,?,?,?,?,?,?,?)",
-                       (cid,stage,model,"v1" if image else "v3" if stage.startswith("revision-") else "v2",round((time.monotonic()-start)*1000),result.get("prompt_eval_count"),result.get("eval_count"),status))
+                       (cid,stage,model,"v1" if image else "v4" if stage!="revision-ar-caption" else "v3",round((time.monotonic()-start)*1000),result.get("prompt_eval_count"),result.get("eval_count"),status))
+
+def check_accessories(brief,copy):
+    # Conservative: an unlisted pen must not appear anywhere in publishable copy.
+    def mentions_pen(text):
+        clean=re.sub(r"[ً-ْـ]", "",text.replace("_"," "))
+        return re.search(r"\b(?:pens?|pencils?|ballpoints?|stylus)\b|(?:أقلام|اقلام|قلم)",clean,re.I)
+    if not mentions_pen(brief["product"]) and mentions_pen(json.dumps(copy,ensure_ascii=False)):
+        raise Failure("القلم غير مذكور في مواصفات المنتج. احذف الإشارة إليه قبل الاعتماد.")
 
 def review(cid,brief,copy):
-    return infer(cid,"review","Audit the Arabic and English copy critically against the brief. In English identify specific unsupported claims, tone or platform issues and awkward Arabic. Suggest corrections. Never approve.",
+    check_accessories(brief,copy)
+    return infer(cid,"review","Only brief.product establishes product facts. Never infer included accessories. Audit the Arabic and English copy critically against the brief. In English identify specific unsupported claims, tone or platform issues and awkward Arabic. Suggest corrections. Never approve.",
                  dict(brief=brief,copy=copy),fields("facts","tone","format","arabic","changes"))
 
 def sentences(text):
@@ -112,19 +121,24 @@ def revise_caption(cid,previous,note):
 def generate(cid,brief,asset=None,previous=None,note=""):
     if previous and re.search(r"(?:ال)?منشور\s+(?:ال)?عربي",note) and "جملتين" in note and not re.search("إنجليز|انجليز|الخطة|العنوان|الوصف",note):
         return revise_caption(cid,previous,note)
-    analysis=infer(cid,"analysis","Extract only supplied facts, audience goal and platform strategy in short phrases. Visual observations are uncertain, never add them to facts.",
-                   dict(brief=brief,reference=asset),fields("facts","goal","strategy"))
+    analysis=infer(cid,"analysis","Summarize audience goal and platform strategy. Do not add product details.",
+                   dict(brief=brief),fields("goal","strategy"))
+    analysis["facts"]=brief["product"]
     copy={}
     for lang,name in [("ar","Arabic"),("en","English")]:
         fmt="Include two relevant hashtags in caption." if brief["platform"]=="Instagram" else "Professional caption with a question. No hashtags or emojis."
         prompt=f"Write exclusively in {name}. Write one short social caption, one product description, two different headlines, one CTA matching the goal and seven distinct daily post ideas, one per day. {fmt} Each field under 20 words. No extra features or promises. Use only explicit product facts. "
-        data=dict(brief=brief,analysis=analysis)
+        data=dict(brief=brief,goal=analysis["goal"])
         if previous:
             prompt+="Revise prior copy using feedback only where consistent with brief."
-            data.update(prior=previous["copy"][lang],feedback=note,audit=previous["review"])
+            data.update(prior=previous["copy"][lang],feedback=note)
         copy[lang]=infer(cid,("revision-" if previous else "copy-")+lang,prompt,data,copy_shape)
     return dict(brief=brief,asset=asset,analysis=analysis,copy=copy,review=review(cid,brief,copy),note=note)
 
 def save(cid,base,body):
+    check_accessories(body["brief"],body["copy"])
+    body=deepcopy(body)
+    if "analysis" in body:
+        body["analysis"]["facts"]=body["brief"]["product"]
     with closing(connection()) as db, db:
         db.execute("INSERT INTO versions(campaign,v,body) VALUES(?,?,?)",(cid,base+1,json.dumps(body,ensure_ascii=False)))

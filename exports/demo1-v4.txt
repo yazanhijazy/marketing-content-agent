@@ -1,0 +1,29 @@
+Dawn Paper | ورق الفجر — Instagram
+
+AR
+caption: دفتر ورقي بغلاف أزرق و80 صفحة مسطرة. راسلنا للاستفسار عن الدفتر. #ورق_الفجر #طلاب_الجامعة
+description: دفتر ورقي لطلاب الجامعة، بغلاف أزرق و80 صفحة مسطّرة.
+headline1: دفتر أزرق لملاحظات المحاضرات
+headline2: ماذا ستكتب في 80 صفحة؟
+cta: راسلنا للاستفسار عن الدفتر.
+day1: استطلاع في القصص عن أول ما يكتبه الطلاب في دفاترهم.
+day2: اعرض صورة مأذونًا بها للغلاف الأزرق.
+day3: اقترح تخصيص صفحة لفهرس المحاضرات.
+day4: اسأل الطلاب كيف يقسمون 80 صفحة بين المواد.
+day5: اعرض مثالًا لتدوين الملاحظات على سطور.
+day6: افتح صندوق أسئلة عن الدفتر.
+day7: لخّص مواصفات الدفتر وادعُ الطلاب لمرaslتنا.
+
+EN
+caption: What's on page one of your lecture notes? 📘 Dawn Paper’s blue notebook has 80 lined pages. Message us for details. #DawnPaper #CampusLife
+description: A paper notebook for university students with a blue cover and 80 lined pages.
+headline1: Blue notebook for lecture notes
+headline2: What would you write in 80 pages?
+cta: Message us about the notebook.
+day1: Run a Story poll about first-page habits.
+day2: Show an authorized photo of the blue cover.
+day3: Suggest setting aside a page for a lecture index.
+day4: Ask how students would divide 80 pages among subjects.
+day5: Show an example of taking notes on lined paper.
+day6: Open a question box about the notebook.
+day7: Recap the specifications and invite students to message us.

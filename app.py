@@ -35,6 +35,11 @@ def home():
 def state():
     with closing(connection()) as db:
         versions=[dict(row,body=json.loads(row["body"])) for row in db.execute("SELECT * FROM versions ORDER BY rowid DESC")]
+        # Project historical analyses safely without rewriting stored versions.
+        for version in versions:
+            body=version["body"]
+            if body.get("asset") and "analysis" in body:
+                body["analysis"]["facts"]=body["brief"]["product"]
         calls=[dict(row) for row in db.execute("SELECT * FROM calls ORDER BY id DESC LIMIT 100")]
     return jsonify(samples=samples,versions=versions,calls=calls,checks=checks)
 
@@ -47,6 +52,8 @@ def reference(cid,data):
         return None
     if data.get("permission") is not True:
         abort(403)
+    if not isinstance(data["image"],str):
+        abort(400)
     try:
         raw=base64.b64decode(data["image"],validate=True)
         with Image.open(io.BytesIO(raw),formats=["PNG","JPEG"]) as img:
@@ -92,6 +99,7 @@ def change(cid,action):
             abort(409)
         body=json.loads(row["body"])
         if action=="approve":
+            check_accessories(body["brief"],body["copy"])
             if data.get("checks")!=checks or data.get("confirm") is not True:
                 abort(400)
             db.execute("UPDATE versions SET approved=1 WHERE campaign=? AND v=?",(cid,v))
@@ -117,6 +125,7 @@ def export(cid,v,fmt):
     if not row["approved"] or row["v"]!=v:
         abort(403)
     body=json.loads(row["body"])
+    check_accessories(body["brief"],body["copy"])
     if fmt=="json":
         content=json.dumps(dict(body,version=v,approved=True),ensure_ascii=False,indent=2)
     elif fmt=="txt":

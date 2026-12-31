@@ -5,3 +5,4 @@
 __pycache__/
 .venv/
 .deps2/
+*.zip

@@ -1,0 +1,29 @@
+Satr Studio | استوديو سطر — LinkedIn
+
+AR
+caption: ما أول ما تبحث عنه في تقرير فريقك؟ في استوديو سطر، ندعو قادة الفرق إلى ورشة كتابة التقارير بالعربية. راسلنا لطلب جدول الورشة.
+cta: راسلنا لطلب جدول الورشة.
+description: ورشة عبر الإنترنت لقادة الفرق حول كتابة التقارير بالعربية، مدتها ساعتان.
+headline1: ساعتان مع كتابة التقارير بالعربية
+headline2: ورشة لقادة الفرق حول كتابة التقارير
+day1: اسأل قادة الفرق عن أصعب جزء في كتابة التقرير.
+day2: عرّف بورشة استوديو سطر وبجمهورها.
+day3: اطرح سؤالًا عن المعلومات التي يحتاجها قارئ التقرير.
+day4: انشر استطلاعًا عن طول تقارير الفرق.
+day5: اذكر أن الورشة تُعقد عبر الإنترنت لمدة ساعتين.
+day6: ادعُ المتابعين لمشاركة سؤال عن الكتابة بالعربية.
+day7: اختم الأسبوع بدعوة لطلب جدول الورشة.
+
+EN
+caption: What do you look for first in a team report? Satr Studio invites team leads to a workshop on writing reports in Arabic. Message us for the agenda.
+cta: Message us for the workshop agenda.
+description: A two-hour online workshop for team leads on writing reports in Arabic.
+headline1: Two hours on writing reports in Arabic
+headline2: A report writing workshop for team leads
+day1: Ask team leads which part of writing a report is hardest.
+day2: Introduce Satr Studio’s workshop and intended audience.
+day3: Ask what information report readers need.
+day4: Poll readers on the length of team reports.
+day5: Highlight the two-hour online format.
+day6: Invite questions about writing in Arabic.
+day7: Close the week with an invitation to request the agenda.

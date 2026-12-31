@@ -61,6 +61,36 @@ class Tests(unittest.TestCase):
         rows=self.client.get("/state").json["versions"]
         self.assertEqual([r["v"] for r in rows if r["campaign"]=="paper"],[2])
 
+    def test_visual_observations_are_not_product_facts(self):
+        from copy import deepcopy
+        asset={"observations":"A pen on a blue notebook. PEN_PROP_42"}
+        def model(cid,stage,prompt,data,shape):
+            self.assertNotIn("PEN_PROP_42",json.dumps(data))
+            if stage=="analysis":
+                self.assertNotIn("facts",shape)
+                return dict(goal="questions",strategy="poll")
+            if stage=="review":
+                return dict(facts="audit")
+            return deepcopy(self.copy["ar"])
+        with patch("engine.infer",side_effect=model):
+            body=engine.generate("photo",samples[0],asset)
+        self.assertEqual(body["analysis"]["facts"],samples[0]["product"])
+        self.assertEqual(body["asset"],asset)
+        body["analysis"]["facts"]="legacy pen claim"
+        save("photo",0,body)
+        saved=self.client.get("/state").json["versions"][0]["body"]
+        self.assertEqual(saved["analysis"]["facts"],samples[0]["product"])
+        self.assertEqual(saved["asset"],asset)
+        for lang,claim in [("ar","يأتي مع قَلَم مجاني"),("en","Free pen included")]:
+            copy=deepcopy(self.copy)
+            copy[lang]["plan"]["day7"]=claim
+            with patch("engine.infer") as model_call:
+                self.send("/campaign/photo/edit",502,version=1,copy=copy)
+                model_call.assert_not_called()
+            with self.assertRaises(Failure):
+                save("photo",1,dict(body,copy=copy))
+        self.assertEqual(self.client.get("/state").json["versions"][0]["v"],1)
+
     def test_failure(self):
         with patch("urllib.request.urlopen",side_effect=TimeoutError):
             self.send("/campaign/x/regenerate",502,version=1)

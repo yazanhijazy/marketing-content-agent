@@ -52,7 +52,15 @@ function show(r){
  const act=(a,d={})=>post('/campaign/'+campaign+'/'+a,{version:v,...d})
  el(root,'h2',body.brief.brand+' · '+body.brief.platform+' · v'+v+' · '+(!current?'أرشيف':approved?'معتمد':'مسودة'))
  const info=el(root,'details');el(info,'summary','الموجز والتحليل والمرجع البصري')
- el(info,'pre',JSON.stringify({...body,copy:undefined,review:undefined},null,2)).dir='ltr'
+ el(info,'h3','حقائق المنتج من الموجز')
+ el(info,'p',body.brief.product)
+ if(body.asset){
+  el(info,'h3','مشاهدات الصورة غير مؤكدة')
+  el(info,'p','ظهور القلم في الصورة لا يعني أنه مرفق بالمنتج.')
+  el(info,'p',body.asset.observations).dir='auto'
+ }
+ const {facts,...planning}=body.analysis
+ el(info,'pre',JSON.stringify({brief:body.brief,planning,note:body.note},null,2)).dir='ltr'
  const cols=el(root,'div','','cols'),copy=structuredClone(body.copy)
  let dirty=false
  for(const lang of ['ar','en']){
