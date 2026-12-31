@@ -67,6 +67,12 @@ function show(r){
  }
  const panel=el(root,'div','','card')
  el(panel,'h3','مراجعة النموذج · تحتاج تحققًا بشريًا')
+ const raw=JSON.stringify(copy)
+ if(/https?:|www\./i.test(raw))el(panel,'p','تنبيه — راجع أي رابط مقابل الموجز قبل الاعتماد.')
+ for(const [lang,c] of Object.entries(copy)){
+ if(new Set(Object.values(c.plan)).size<7)el(panel,'p','توجد أيام متطابقة في خطة '+lang)
+ if(body.brief.platform==='Instagram'&&!c.caption.includes('#'))el(panel,'p','راجع وسوم Instagram في '+lang)
+ }
  for(const [k,t] of Object.entries(body.review))el(panel,'p',k+' — '+t).dir='auto'
  if(!current)return
  button(panel,'حفظ التعديلات ومراجعتها بإصدار جديد',()=>act('edit',{copy}),'primary')
