@@ -1,0 +1,60 @@
+{
+  "brief": {
+    "brand": "Dawn Paper | ورق الفجر",
+    "product": "دفتر ورقي بغلاف أزرق، 80 صفحة مسطرة | Blue paper notebook, 80 lined pages",
+    "audience": "University students / طلاب الجامعة",
+    "objective": "Encourage students to ask about the notebook / الاستفسار عن الدفتر",
+    "tone": "Friendly, simple / بسيط وودود",
+    "language": "AR+EN",
+    "platform": "Instagram",
+    "constraints": "No prices, discounts or guarantees. No invented facts."
+  },
+  "asset": null,
+  "analysis": {
+    "facts": "Dawn Paper | ورق الفجر - دفتر ورقي بغلاف أزرق، 80 صفحة مسطرة",
+    "goal": "Encourage students to ask about the notebook",
+    "strategy": "Targeted Instagram campaign with friendly, simple tone"
+  },
+  "copy": {
+    "ar": {
+      "caption": "ماذا تكتب في أول صفحة من دفتر المحاضرات؟ 📘 دفتر ورق الفجر بغلاف أزرق و80 صفحة مسطّرة. راسلنا للتفاصيل. #ورق_الفجر #طلاب_الجامعة",
+      "cta": "راسلنا للاستفسار عن الدفتر.",
+      "description": "دفتر ورقي لطلاب الجامعة، بغلاف أزرق و80 صفحة مسطّرة.",
+      "headline1": "دفتر أزرق لملاحظات المحاضرات",
+      "headline2": "ماذا ستكتب في 80 صفحة؟",
+      "plan": {
+        "day1": "استطلاع في القصص عن أول ما يكتبه الطلاب في دفاترهم.",
+        "day2": "اعرض صورة مأذونًا بها للغلاف الأزرق.",
+        "day3": "اقترح تخصيص صفحة لفهرس المحاضرات.",
+        "day4": "اسأل الطلاب كيف يقسمون 80 صفحة بين المواد.",
+        "day5": "اعرض مثالًا لتدوين الملاحظات على سطور.",
+        "day6": "افتح صندوق أسئلة عن الدفتر.",
+        "day7": "لخّص مواصفات الدفتر وادعُ الطلاب لمراسلتنا."
+      }
+    },
+    "en": {
+      "caption": "What goes on page one of your lecture notes? 📘 Dawn Paper’s blue notebook has 80 lined pages. Message us for details. #DawnPaper #CampusLife",
+      "cta": "Message us about the notebook.",
+      "description": "A paper notebook for university students with a blue cover and 80 lined pages.",
+      "headline1": "A blue notebook for lecture notes",
+      "headline2": "What would you write in 80 pages?",
+      "plan": {
+        "day1": "Run a Story poll about first-page habits.",
+        "day2": "Show an authorized photo of the blue cover.",
+        "day3": "Suggest setting aside a page for a lecture index.",
+        "day4": "Ask how students would divide 80 pages among subjects.",
+        "day5": "Show an example of taking notes on lined paper.",
+        "day6": "Open a question box about the notebook.",
+        "day7": "Recap the specifications and invite students to message us."
+      }
+    }
+  },
+  "review": {
+    "facts": "The copy contains no prices, discounts, or guarantees. It aligns with the brief's focus on engagement and interaction.",
+    "tone": "The English tone is friendly and simple, but the Arabic text has inconsistent formatting and some awkward phrasing that may confuse readers.",
+    "format": "The format includes a mix of captions, CTAs, headlines, and a plan for days 1-7. It follows the brief's structure well.",
+    "arabic": "The Arabic copy is mostly clear but contains some inconsistencies in punctuation and formatting, such as 'rássalna' instead of 'raslana', which may affect readability.",
+    "changes": "Correct 'rássalna' to 'raslana'; adjust spacing for consistency; ensure all captions and CTAs are properly formatted."
+  },
+  "note": "Manual edit"
+}

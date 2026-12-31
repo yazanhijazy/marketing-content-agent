@@ -49,6 +49,18 @@ class Tests(unittest.TestCase):
         rows=self.client.get("/state").json["versions"]
         self.assertEqual([r["body"]["copy"]["ar"]["cta"] for r in rows],["راسلنا","test"])
 
+    def test_reject_noncompliant_revision(self):
+        from live_revision import NOTE, OLD
+        with open("revision_fixture.json",encoding="utf8") as f:
+            save("paper",1,json.load(f))
+        wrong="ما تكتب في أول صفحة من دفتر المحاضرات؟ 📘 دفتر ورق الفجر بغلاف أزرق و80 صفحة مسطّرة. راسلنا للاستفسار عن الدفتر. #ورق_الفجر #طلاب_الجامعة"
+        for text in [OLD,wrong,"دفتر جميل. راسلنا."]:
+            with patch("engine.infer",return_value={"caption":text}) as mock:
+                self.send("/campaign/paper/revise",502,version=2,note=NOTE)
+                self.assertEqual(mock.call_count,3)
+        rows=self.client.get("/state").json["versions"]
+        self.assertEqual([r["v"] for r in rows if r["campaign"]=="paper"],[2])
+
     def test_failure(self):
         with patch("urllib.request.urlopen",side_effect=TimeoutError):
             self.send("/campaign/x/regenerate",502,version=1)
